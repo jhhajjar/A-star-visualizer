@@ -12,6 +12,8 @@ function pathFindingLoop(animate) {
   if (!openSet.isEmpty() && !done) {
     // Get the node with the lowest fscore
     var current = openSet.pop()
+    // Mark visited
+    visited.set(current, 'visited')
     if (animate) {
       current.setInFocus()
       squaresThatChanged.push(current)
@@ -31,15 +33,15 @@ function pathFindingLoop(animate) {
           neighbor.parent = current
           neighbor.gScore = tentativeG
           if (greedy) {
-            neighbor.fScore = heuristic(neighbor, endSquare)
+            neighbor.fScore = neighbor.hScore
           } else if (bread) {
             neighbor.fScore = neighbor.gScore
           } else if (a_star) {
-            neighbor.fScore = neighbor.gScore + heuristic(neighbor, endSquare)
+            neighbor.fScore = neighbor.gScore + neighbor.hScore
           }
 
           // Add neighbor if we haven't seen
-          if (!openSet.has(neighbor)) {
+          if (!visited.has(neighbor)) {
             if (animate) {
               neighbor.setInFrontier()
               squaresThatChanged.push(neighbor)

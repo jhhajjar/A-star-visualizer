@@ -35,4 +35,5 @@ function reset() {
   openSet.empty()
   openSet.push(startingSquare)
   startingSquare.gScore = 0
+  visited = new Map()
 }

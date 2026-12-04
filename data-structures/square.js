@@ -11,6 +11,7 @@ class Square {
     this.uwall = true
     this.dwall = true
     this.parent = null
+    this.hScore = Infinity
     this.gScore = Infinity
     this.fScore = Infinity
 

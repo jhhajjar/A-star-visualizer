@@ -1,6 +1,7 @@
 var squareWidth = 25
 var r = 0.8
 var openSet
+var visited
 var grid
 var startingSquare
 var endSquare
@@ -29,11 +30,19 @@ function setup() {
   openSet = new Queue()
   startingSquare = grid[0][0]
   endSquare = grid[grid.length - 1][grid[0].length - 1]
+  visited = new Map()
 
   // Draw the maze
   mazeDFS(startingSquare)
   startingSquare.start = true
   endSquare.end = true
+
+  // pre-calculate all heuristics
+  for (var i = 0; i < grid.length; i++) {
+    for (var j = 0; j < grid[0].length; j++) {
+      grid[i][j].hScore = heuristic(grid[i][j], endSquare)
+    }
+  }
 
   // Setup for A*
   nodesVisited = 0
