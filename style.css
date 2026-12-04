@@ -1,40 +1,28 @@
-html, body {
-  height: 100%;
+#container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  background-color: #353C51;
+}
+
+.jumbotron,
+.container {
+  /* background-color: #d8a48f; */
+  width: 100%;
+  max-width: 1140px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
 }
 
 #canvas {
-  float:left;
-  padding-top: 2rem;
-}
-
-#info {
-  float: center;
-  clear: left;
   display: flex;
   justify-content: center;
+  margin-top: 1rem;
 }
 
-.jumbotron {
-  padding-bottom: 2rem;
-  background-color: #d8a48f;
-}
-
-.btn-secondary {
-  background-color: #8b8f64;
-}
-
-p {
-  margin: auto;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  background-color: #353C51;
-
-  /* This centers our sketch horizontally. */
-  justify-content: center;
-
-  /* This centers our sketch vertically. */
-  align-items: center;
+#canvas canvas {
+  display: block;
+  margin: 0 auto;
 }
