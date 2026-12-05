@@ -47,8 +47,7 @@ class Square {
     } else if (this.end) {
       color = '#FF4533'
     } else if (this.inPath){
-      color = '#bd6f46'
-      color = '#b82124'
+      color = '#118100'
     } else if (this.inFrontier) {
       color = '#cfc540'
       color = '#75a3ff'
